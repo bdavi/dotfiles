@@ -378,8 +378,20 @@ require("lazy").setup({
 -- Falls back to tmux-navigator when outside herdr, and to plain wincmd
 -- when outside both, so this works everywhere.
 -- Globbed since herdr installs plugins under a path with a content hash.
+--
+-- Inside tmux, tmux is the multiplexer around this Neovim even when herdr is
+-- further out (an app started from herdr that runs tmux): HERDR_PANE_ID is
+-- inherited there, and vim-herdr-navigation checks it before TMUX, so it
+-- would move focus in herdr instead of tmux. tmux-navigator takes the keys
+-- there instead.
 --------------------------------------------------------------------------
+local inside_tmux = vim.env.TMUX ~= nil and vim.env.TMUX ~= ""
 local herdr_nav = vim.fn.glob("~/.config/herdr/plugins/github/vim-herdr-navigation-*/editor/nvim.lua")
-if herdr_nav ~= "" then
+if herdr_nav ~= "" and not inside_tmux then
   dofile(vim.fn.expand(herdr_nav))
+else
+  for key, direction in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
+    vim.keymap.set("n", "<C-" .. key .. ">", "<cmd>TmuxNavigate" .. direction .. "<cr>",
+      { silent = true, desc = "Navigate " .. direction:lower() .. " (Neovim split or tmux pane)" })
+  end
 end
