@@ -28,6 +28,7 @@ DURATIONS = [
     ("3 hours", 3 * 3600),
     ("1 day", 86400),
     ("2 days", 2 * 86400),
+    ("3 days", 3 * 86400),
     ("1 week", 7 * 86400),
     ("Until I wake it", None),
 ]

@@ -134,7 +134,7 @@ class PopupTest(unittest.TestCase):
         lines, first = snooze_popup.frame("dotfiles", None, 0)
         self.assertEqual(lines[0], "Snooze dotfiles")
         self.assertEqual(lines[first:first + 2], ["> 1  1 hour", "  2  3 hours"])
-        self.assertIn("  6  Until I wake it", lines)
+        self.assertIn("  7  Until I wake it", lines)
 
     def test_a_snoozed_space_is_offered_wake_now_first_and_says_until_when(self):
         now = time.mktime((2026, 10, 27, 9, 0, 0, 0, 0, -1))

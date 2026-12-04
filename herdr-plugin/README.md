@@ -4,7 +4,7 @@ This repo's own herdr plugin (id `dotfiles`): general-purpose additions that are
 
 ## Snooze
 
-`prefix+l` (Ctrl+Space, then L) opens a popup asking how long to snooze the focused space: 1 hour, 3 hours, 1 day, 2 days, 1 week, or until you wake it. On a snoozed space it says until when, and offers **Wake now** first, or a different time. Pick with the number, `j`/`k` and enter, or a click; `q` or escape cancels. `prefix+l` was herdr's focus-right, which ctrl+l (vim-herdr-navigation) already covers.
+`prefix+l` (Ctrl+Space, then L) opens a popup asking how long to snooze the focused space: 1 hour, 3 hours, 1 day, 2 days, 3 days, 1 week, or until you wake it. On a snoozed space it says until when, and offers **Wake now** first, or a different time. Pick with the number, `j`/`k` and enter, or a click; `q` or escape cancels. `prefix+l` was herdr's focus-right, which ctrl+l (vim-herdr-navigation) already covers.
 
 - **Snooze** puts the sleep glyph (nf-md-sleep, U+F04B2) in front of the space's name and moves it to the bottom of the sidebar. config.toml has a style rule that dims the name when it contains the glyph.
 - **Wake**, by hand or when the time comes, removes the glyph and moves the space to just above the snoozed ones.
